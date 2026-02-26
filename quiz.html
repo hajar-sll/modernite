@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modernité - Quiz</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Styles supplémentaires pour le quiz */
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .quiz-intro {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            border-left: 5px solid #d4af37;
+        }
+        
+        .quiz-item {
+            background: white;
+            margin-bottom: 2rem;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid #1a2634;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .quiz-question {
+            background: #1a2634;
+            padding: 1.2rem;
+            border-bottom: 3px solid #d4af37;
+        }
+        
+        .quiz-question h3 {
+            color: white;
+            margin: 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quiz-question i {
+            color: #d4af37;
+        }
+        
+        .options-container {
+            padding: 1.2rem;
+            background: #f8f9fa;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.8rem;
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .option:last-child {
+            margin-bottom: 0;
+        }
+        
+        .option:hover {
+            border-color: #d4af37;
+            transform: translateX(5px);
+        }
+        
+        .option-letter {
+            width: 30px;
+            height: 30px;
+            background: #1a2634;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+        }
+        
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .option.correct .option-letter {
+            background: #28a745;
+        }
+        
+        .option.wrong {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+        
+        .option.wrong .option-letter {
+            background: #dc3545;
+        }
+        
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        
+        .feedback-icon {
+            margin-left: auto;
+            font-size: 1.2rem;
+        }
+        
+        .correct .feedback-icon {
+            color: #28a745;
+        }
+        
+        .wrong .feedback-icon {
+            color: #dc3545;
+        }
+        
+        .explanation-box {
+            margin: 1rem 1.2rem 1.2rem;
+            padding: 1rem;
+            background: #e9ecef;
+            border-radius: 8px;
+            border-left: 4px solid #d4af37;
+            display: none;
+        }
+        
+        .explanation-box.show {
+            display: block;
+        }
+        
+        .quiz-footer {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .score-box {
+            background: #1a2634;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border: 2px solid #d4af37;
+            margin-bottom: 1rem;
+        }
+        
+        .reset-btn {
+            background: #d4af37;
+            color: #1a2634;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .reset-btn:hover {
+            background: white;
+            color: #d4af37;
+            border-color: #d4af37;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>La Modernité</h1>
+            <div class="subtitle">Testez vos connaissances</div>
+        </header>
+
+        <main>
+            <div class="image-container">
+                <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200" 
+                     alt="Quiz" 
+                     class="modernite-image">
+                <div class="image-caption">Quiz interactif - Choisissez la bonne réponse</div>
+            </div>
+
+            <div class="quiz-intro">
+                <h2><i class="fas fa-question-circle"></i> Quiz sur la modernité</h2>
+                <p>6 questions - Cliquez sur A, B ou C pour répondre</p>
+            </div>
+
+            <div class="quiz-container" id="quizContainer">
+                <!-- Question 1 -->
+                <div class="quiz-item" id="q1">
+                    <div class="quiz-question">
+                        <h3><i class="fas fa-question-circle"></i> 1. À quel siècle la modernité a-t-elle émergé ?</h3>
+                    </div>
+                    <div class="options-container">
+                        <div class="option" onclick="checkAnswer('q1', 'A', this)">
+                            <span class="option-letter">A</span>
+                            <span class="option-text">Au XIIe siècle (Moyen Âge)</span>
+                            <span class="feedback-icon"></span>
+                        </div>
+                        <div class="option" onclick="checkAnswer('q1', 'B', this)">
+                            <span class="option-letter">B</span>
+                            <span class="option-text">À la Renaissance (XVe-XVIe siècles)</span>
+                            <span class="feedback-icon"></span>
+                        </div>
+                        <div class="option" onclick="checkAnswer('q1', 'C', this)">
+                            <span class="option-letter">C</span>
+                            <span class="option-text">Au XXe siècle seulement</span>
+                            <span class="feedback-icon"></span>
+                        </div>
+                    </div>
+                    <div class="explanation-box" id="exp1">
+                        <i class="fas fa-info-circle"></i> La modernité émerge à la Renaissance (XVe-XVIe siècles) avec l'humanisme et la révolution scientifique.
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="quiz-item" id="q2">
+                    <div class="quiz-question">
+                        <h3><i class="fas fa-question-circle"></i> 2. Quel philosophe a écrit "Je pense, donc je suis" ?</h3>
+                    </div>
+                    <div class="options-container">
+                        <div class="option" onclick="checkAnswer('q2', 'A', this)">
+                            <span class="option-letter">A</span>
+                            <span class="option-text">René Descartes</span>
+                            <span class="feedback-icon"></span>
+                        </div>
+                        <div class="option" onclick="checkAnswer('q2', 'B', this)">
+                            <span class="option-letter">B</span>
+                            <span class="option-text">Emmanuel Kant</span>
+                            <span class="feedback-icon"></span>
+                        </div>
+                        <div class="option" onclick="checkAnswer('q2', 'C', this)">
+                            <span class="option-letter">C</span>
+                            <span class="option-text">Friedrich Nietzsche</span>
+                            <span class="feedback-icon"></span>
+                        </div>
+                    </div>
+                    <div class="explanation-box" id="exp2">
+                        <i class="fas fa-info-circle"></i> René Descartes (1596-1650) est le père du rationalisme moderne.
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="quiz-item" id="q3">
+                    <div class="quiz-question">
+                        <h3><i class="fas fa-question-circle"></i> 3. Quel est un principe fondamental de la modernité ?</h3>
+                    </div>
+                    <div class="options-container">
+                        <div class="option" onclick="checkAnswer('q3', 'A', this)">
+                            <span class="option-letter">A</span>
+                            <span class="option-text">La monarchie absolue</span>
+                            <span class="feedback-icon"></span>
+                        </div>
+                        <div class="option" onclick="checkAnswer('q3', 'B', this)">
+                            <span class="option-letter">B</span>
+                            <span class="option-text">La sécularisation</span>
+                            <span class="feedback-icon"></span>
+                        </div>
+                        <div class="option" onclick="checkAnswer('q3', 'C', this)">
+                            <span class="option-letter">C</span>
+                            <span class="option-text">L'esclavage</span>
+                            <span class="feedback-icon"></span>
+                        </div>
+                    </div>
+                    <div class="explanation-box" id="exp3">
+                        <i class="fas fa-info-circle"></i> La sécularisation est la séparation du religieux et du politique.
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="quiz-item" id="q4">
+                    <div class="quiz-question">
+                        <h3><i class="fas fa-question-circle"></i> 4. Quel mouvement arabe a cherché la modernité au XIXe siècle ?</h3>
+                    </div>
+                    <div class="options-container">
+                        <div class="option" onclick="checkAnswer('q4', 'A', this)">
+                            <span class="option-letter">A</span>
+                            <span class="option-text">La Nahda</span>
+                            <span class="feedback-icon"></span>
+                        </div>
+                        <div class="option" onclick="checkAnswer('q4', 'B', this)">
+                            <span class="option-letter">B</span>
+                            <span class="option-text">Le salafisme</span>
+                            <span class="feedback-icon"></span>
+                        </div>
+                        <div class="option" onclick="checkAnswer('q4', 'C', this)">
+                            <span class="option-letter">C</span>
+                            <span class="option-text">Les Croisades</span>
+                            <span class="feedback-icon"></span>
+                        </div>
+                    </div>
+                    <div class="explanation-box" id="exp4">
+                        <i class="fas fa-info-circle"></i> La Nahda (Renaissance arabe) a modernisé la pensée arabe.
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="quiz-item" id="q5">
+                    <div class="quiz-question">
+                        <h3><i class="fas fa-question-circle"></i> 5. Quelle est une critique de la modernité ?</h3>
+                    </div>
+                    <div class="options-container">
+                        <div class="option" onclick="checkAnswer('q5', 'A', this)">
+                            <span class="option-letter">A</span>
+                            <span class="option-text">L'augmentation de l'espérance de vie</span>
+                            <span class="feedback-icon"></span>
+                        </div>
+                        <div class="option" onclick="checkAnswer('q5', 'B', this)">
+                            <span class="option-letter">B</span>
+                            <span class="option-text">La crise écologique</span>
+                            <span class="feedback-icon"></span>
+                        </div>
+                        <div class="option" onclick="checkAnswer('q5', 'C', this)">
+                            <span class="option-letter">C</span>
+                            <span class="option-text">Le développement de l'éducation</span>
+                            <span class="feedback-icon"></span>
+                        </div>
+                    </div>
+                    <div class="explanation-box" id="exp5">
+                        <i class="fas fa-info-circle"></i> La crise écologique due à l'industrialisation est une critique majeure.
+                    </div>
+                </div>
+
+                <!-- Question 6 -->
+                <div class="quiz-item" id="q6">
+                    <div class="quiz-question">
+                        <h3><i class="fas fa-question-circle"></i> 6. Qui a dit "Nous n'avons jamais été modernes" ?</h3>
+                    </div>
+                    <div class="options-container">
+                        <div class="option" onclick="checkAnswer('q6', 'A', this)">
+                            <span class="option-letter">A</span>
+                            <span class="option-text">Victor Hugo</span>
+                            <span class="feedback-icon"></span>
+                        </div>
+                        <div class="option" onclick="checkAnswer('q6', 'B', this)">
+                            <span class="option-letter">B</span>
+                            <span class="option-text">Bruno Latour</span>
+                            <span class="feedback-icon"></span>
+                        </div>
+                        <div class="option" onclick="checkAnswer('q6', 'C', this)">
+                            <span class="option-letter">C</span>
+                            <span class="option-text">Charles Baudelaire</span>
+                            <span class="feedback-icon"></span>
+                        </div>
+                    </div>
+                    <div class="explanation-box" id="exp6">
+                        <i class="fas fa-info-circle"></i> Bruno Latour, sociologue français, a écrit ce livre en 1991.
+                    </div>
+                </div>
+            </div>
+
+            <div class="quiz-footer">
+                <div class="score-box" id="scoreBox">Score: 0 / 6</div>
+                <button class="reset-btn" onclick="resetQuiz()">
+                    <i class="fas fa-redo-alt"></i> Recommencer
+                </button>
+            </div>
+        </main>
+
+        <nav class="bottom-nav">
+            <a href="index.html">Accueil</a>
+            <a href="definition.html">Définition</a>
+            <a href="histoire.html">Histoire</a>
+            <a href="principes.html">Principes</a>
+            <a href="positif.html">Positif</a>
+            <a href="defis.html">Défis</a>
+            <a href="monde-arabe.html">Monde Arabe</a>
+            <a href="quiz.html" class="active">Quiz</a>
+            <a href="conclusion.html">Conclusion</a>
+        </nav>
+    </div>
+
+    <script>
+        // ===========================================
+        // QUIZ - CODE SIMPLE QUI FONCTIONNE
+        // ===========================================
+        
+        // Réponses correctes
+        const correctAnswers = {
+            'q1': 'B',
+            'q2': 'A',
+            'q3': 'B',
+            'q4': 'A',
+            'q5': 'B',
+            'q6': 'B'
+        };
+
+        // Variables globales
+        let answeredQuestions = {};
+        let score = 0;
+
+        // Fonction pour vérifier la réponse
+        function checkAnswer(questionId, selectedOption, element) {
+            // Si déjà répondu, ne rien faire
+            if (answeredQuestions[questionId]) {
+                alert("Vous avez déjà répondu à cette question !");
+                return;
+            }
+
+            // Récupérer tous les éléments de la question
+            const questionDiv = document.getElementById(questionId);
+            const options = questionDiv.querySelectorAll('.option');
+            const explanation = document.getElementById('exp' + questionId.slice(1));
+            
+            // Désactiver toutes les options
+            options.forEach(opt => {
+                opt.classList.add('disabled');
+            });
+
+            // Vérifier si la réponse est correcte
+            const isCorrect = (selectedOption === correctAnswers[questionId]);
+            
+            if (isCorrect) {
+                // Réponse correcte : vert
+                element.classList.add('correct');
+                element.querySelector('.feedback-icon').innerHTML = '<i class="fas fa-check-circle"></i>';
+                score++;
+            } else {
+                // Réponse fausse : rouge
+                element.classList.add('wrong');
+                element.querySelector('.feedback-icon').innerHTML = '<i class="fas fa-times-circle"></i>';
+                
+                // Montrer la bonne réponse
+                options.forEach(opt => {
+                    const letter = opt.querySelector('.option-letter').textContent;
+                    if (letter === correctAnswers[questionId]) {
+                        opt.classList.add('correct');
+                        opt.querySelector('.feedback-icon').innerHTML = '<i class="fas fa-check-circle"></i>';
+                    }
+                });
+            }
+
+            // Marquer comme répondu
+            answeredQuestions[questionId] = true;
+            
+            // Mettre à jour le score
+            updateScore();
+            
+            // Afficher l'explication
+            if (explanation) {
+                explanation.classList.add('show');
+            }
+        }
+
+        // Fonction pour mettre à jour le score
+        function updateScore() {
+            const scoreBox = document.getElementById('scoreBox');
+            scoreBox.textContent = `Score: ${score} / 6`;
+            
+            // Changer la couleur selon le score
+            if (score === 6) {
+                scoreBox.style.background = '#28a745';
+                scoreBox.innerHTML = '🎉 Parfait ! 6/6 🎉';
+            } else if (score >= 4) {
+                scoreBox.style.background = '#17a2b8';
+            } else {
+                scoreBox.style.background = '#1a2634';
+            }
+        }
+
+        // Fonction pour réinitialiser le quiz
+        function resetQuiz() {
+            // Réinitialiser les variables
+            answeredQuestions = {};
+            score = 0;
+            
+            // Réinitialiser l'affichage
+            const quizItems = document.querySelectorAll('.quiz-item');
+            quizItems.forEach(item => {
+                const options = item.querySelectorAll('.option');
+                const explanation = item.querySelector('.explanation-box');
+                
+                options.forEach(opt => {
+                    opt.classList.remove('correct', 'wrong', 'disabled');
+                    opt.querySelector('.feedback-icon').innerHTML = '';
+                });
+                
+                if (explanation) {
+                    explanation.classList.remove('show');
+                }
+            });
+            
+            // Réinitialiser le score
+            const scoreBox = document.getElementById('scoreBox');
+            scoreBox.style.background = '#1a2634';
+            scoreBox.textContent = 'Score: 0 / 6';
+        }
+
+        // Initialiser le quiz au chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            resetQuiz();
+            console.log('Quiz prêt !');
+        });
+    </script>
+</body>
+</html>
